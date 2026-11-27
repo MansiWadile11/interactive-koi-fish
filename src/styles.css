@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Interactive Koi Fish Experience - Stylesheet
+   Palette:
+     Deep navy:     #071421
+     Dark blue:     #092536
+     Deep teal:     #0B3540
+     Water highlight: #1B5260
+     Soft white:    #F5F2E9
+     Koi orange:    #F47735
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #071421;
+  color: #F5F2E9;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  overscroll-behavior: none;
+  touch-action: none;
+  position: fixed;
+}
+
+#experience-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at 50% 40%, #0B3540 0%, #092536 45%, #071421 100%);
+}
+
+#koi-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* ==========================================================================
+   Instruction Overlay
+   ========================================================================== */
+
+.instruction-overlay {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 10;
+  will-change: opacity, transform;
+}
+
+.instruction-overlay.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(16px);
+}
+
+.instruction-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  background: rgba(9, 37, 54, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(27, 82, 96, 0.45);
+  border-radius: 9999px;
+  box-shadow: 0 8px 32px rgba(3, 10, 16, 0.4), inset 0 1px 0 rgba(245, 242, 233, 0.15);
+  animation: gentlePulse 3.5s ease-in-out infinite;
+}
+
+.instruction-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F47735;
+  opacity: 0.9;
+  animation: rippleGlow 2.5s ease-in-out infinite;
+}
+
+.instruction-text {
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  font-weight: 300;
+  color: #F5F2E9;
+  opacity: 0.88;
+  white-space: nowrap;
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 32px rgba(3, 10, 16, 0.4), inset 0 1px 0 rgba(245, 242, 233, 0.15);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 12px 36px rgba(11, 53, 64, 0.5), inset 0 1px 0 rgba(244, 119, 53, 0.25);
+  }
+}
+
+@keyframes rippleGlow {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .instruction-content,
+  .instruction-icon {
+    animation: none;
+  }
+  .instruction-overlay {
+    transition: opacity 0.5s ease;
+  }
+}
+
+/* ==========================================================================
+   Responsive typography adjustments for mobile
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .instruction-overlay {
+    bottom: 8%;
+  }
+  .instruction-content {
+    padding: 8px 18px;
+    gap: 8px;
+  }
+  .instruction-text {
+    font-size: 0.85rem;
+  }
+}

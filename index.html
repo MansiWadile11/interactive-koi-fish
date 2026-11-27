@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="An interactive, peaceful Japanese Koi Fish experience with fluid procedural physics and natural water effects.">
+  <meta name="theme-color" content="#071421">
+  <title>Interactive Koi Fish Experience</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <!-- Canvas container for full viewport coverage -->
+  <div id="experience-container">
+    <canvas id="koi-canvas"></canvas>
+    
+    <!-- Minimal, elegant initial instruction overlay -->
+    <div id="instruction-overlay" class="instruction-overlay" aria-live="polite">
+      <div class="instruction-content">
+        <span class="instruction-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <p class="instruction-text">Touch anywhere to guide the koi</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary: Modern ES Module loading (used when served over HTTP/HTTPS) -->
+  <script type="module">
+    import './src/main.js';
+    window.__esModulesLoaded = true;
+  </script>
+
+  <!-- Fallback: Runs automatically if ES module is blocked (e.g., local file:// protocol) -->
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      // Small delay to allow ES module execution if supported
+      setTimeout(function() {
+        if (!window.__koiAppInitialized && !window.__esModulesLoaded) {
+          var fallbackScript = document.createElement('script');
+          fallbackScript.src = 'src/bundle.js';
+          document.body.appendChild(fallbackScript);
+        }
+      }, 50);
+    });
+  </script>
+</body>
+</html>

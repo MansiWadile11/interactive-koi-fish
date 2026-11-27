@@ -2,6 +2,8 @@
 
 A fluid, tranquil, and visually polished interactive Japanese Koi Fish (Kohaku variety) experience built with HTML5 Canvas 2D and modern Vanilla JavaScript.
 
+https://mansiwadile11.github.io/interactive-koi-fish/
+
 ## ✨ Experience Overview
 
 - **Fluid Kinematics**: An articulated 22-segment spine physics engine with real-time inverse/forward kinematics, natural angular momentum, damping, and speed-adaptive swimming undulation.
